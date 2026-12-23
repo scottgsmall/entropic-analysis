@@ -281,8 +281,9 @@ The equivalence above reformulates the open problem.  For π−3:
   **Open:** For every finite set of primes Q, there exists a 1-bit position
   n of π−3 such that n has a prime factor outside Q.
 
-This is equivalent to `piNatSetPrimeDivisorsInfinite` but does NOT require
-superpolynomial growth.  It is a strictly weaker statement.
+This is equivalent to the opt-in `OpenProblems.lean` capstone
+`piNatSetPrimeDivisorsInfinite` but does NOT require superpolynomial growth.
+It is a strictly weaker statement.
 
 The ATG-inspired stability lemmas above provide tools for attacking this:
 - `infinite_primeDivisors_sdiff_smooth_of_infinite`: if we can find ANY

@@ -59,6 +59,8 @@ standard logical axioms. **[Formal]**
 The theorems `eNatSet_superpolynomial_of_factorial` and
 `piNatSetPrimeDivisorsInfinite` are **conditional** on the explicit open axioms
 `factorial_partial_sum_linear_ones` and `piNatSet_superpolynomial`, respectively.
-They are not unconditional proofs for e or π. **[Open]**
+Those axioms and capstones live only in the opt-in `OpenProblems.lean` module;
+the default root contains no axiom declarations. They are not unconditional
+proofs for e or π. **[Open]**
 
 See `docs/axiom-audit.md` and `papers/prime-spectra-status.md`.

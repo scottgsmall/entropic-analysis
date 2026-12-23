@@ -87,3 +87,56 @@ lake env lean scripts/Audit.lean
 
 See `docs/axiom-audit.md` for the interpretation of standard logical axioms,
 `native_decide` axioms, and the two explicit open axioms.
+
+## Open-problem boundary
+
+```bash
+python3 scripts/check_open_axiom_split.py
+lake build HolarchicAnalysis.OpenProblems
+lake env lean scripts/AuditOpenProblems.lean
+```
+
+The default root contains no axiom declarations. The two open assumptions and
+their dependent capstones are available only through the opt-in module.
+
+## Kernel-checked representative certificates
+
+```bash
+lake build HolarchicAnalysis.KernelRepresentativeCerts
+lake env lean scripts/AuditKernelRepresentative.lean
+```
+
+These 12 small representatives use `decide +kernel` or `norm_num`; their audit
+shows no generated `native_decide` axioms. Larger generated certificates remain
+separate and retain their disclosed native trust assumptions.
+
+## Independent bit prefixes
+
+See `docs/reproducing-bits.md` for the trust boundaries and commands. The short
+form is:
+
+```bash
+scripts/.venv/bin/python scripts/verify_independent_prefixes.py \
+  --max-bit 20 --with-tests
+```
+
+This is an independent prefix check, not full-file verification. The command
+fails closed on prefix, layout, cross-file, or helper-test failures and records
+an explicit overall verdict.
+
+## Held-out AI utility harness
+
+```bash
+lake build HolarchicAnalysis.EntropyAIUtility
+python3 -m unittest scripts/test_ai_heldout_benchmark.py
+scripts/.venv/bin/python scripts/ai_heldout_benchmark.py \
+  --out results/ai_heldout_benchmark.txt
+```
+
+The built-in arithmetic data is a smoke test only. The command exits nonzero if
+any inline self-check fails. Utility weights must be finite and nonnegative,
+with a positive finite denominator on every scored split. Real evaluation
+requires an external JSONL dataset via `--dataset`; logical operation counts are
+not hardware measurements. External reports omit local dataset paths and
+filenames but can contain dataset-derived label names, so review them before
+publication.

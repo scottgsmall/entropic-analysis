@@ -44,6 +44,12 @@ They use `native_decide`; see `docs/axiom-audit.md` for the trust assumptions:
 **[Formal]** These prove exactly the stated finite memberships and witness-count
 bounds. They do not prove infinitude.
 
+`KernelRepresentativeCerts.lean` separately contains **12 small kernel-checked
+representatives**. Their side conditions use `decide +kernel` or `norm_num`, and
+every audited theorem reports only `propext`, `Classical.choice`, and
+`Quot.sound`, with no generated native axioms. These representatives complement,
+rather than replace, the larger native-checking certificate family.
+
 A separate certificate family is recorded in `results/pmh_verified_primes.txt`:
 **550 unique PMH witness records**, with primes from 2 through 3989. The associated
 `PrimeMultiples*.lean` modules contain 595 entries because 45 verification entries
@@ -65,6 +71,14 @@ regeneration code and expected SHA-256 checksums:
 - e−2: first `2^31` positions plus 64 guard bits;
 - π−3: first `2^30` positions plus 64 guard bits.
 
+Byte-for-byte regeneration establishes reproducibility, not independent
+correctness of every bit. Separate MPFR directed-rounding checks use `exp` for
+e−2 and classic Machin for π−3; both pin the first `2^24` bits. These are
+prefix results with an explicit MPFR trust base, not full-file verification.
+The verifier fails closed on prefix, layout, cross-file, and helper-test
+failures. See `docs/reproducing-bits.md` and
+`results/independent_prefix_verification_2pow24.txt`.
+
 ## 5. Negative results and corrections
 
 - **Extropy vacuity:** under `realMeasure`, prime-reveal extropy is `⊤` whenever
@@ -85,8 +99,13 @@ See `docs/negative-results/` for precise statements and hypotheses.
 
 ```bash
 lake build HolarchicAnalysis
+python3 scripts/check_open_axiom_split.py
+lake build HolarchicAnalysis.OpenProblems HolarchicAnalysis.KernelRepresentativeCerts
+lake env lean scripts/AuditOpenProblems.lean
+lake env lean scripts/AuditKernelRepresentative.lean
 ```
 
-Then follow `docs/reproducing-bits.md` before running scripts that require the
-large expansions. No general infinitude claim should be inferred from a successful
-build or finite computation.
+The default root contains no axiom declarations; the two open assumptions are
+opt-in through `OpenProblems.lean`. Follow `docs/reproducing-bits.md` before
+running scripts that require the large expansions. No general infinitude claim
+should be inferred from a successful build or finite computation.

@@ -202,10 +202,11 @@ lemma floor_two_pow_eMinusTwo_eq (m n K : ℕ) (hn : 0 < n)
       _ < (K : ℝ) + 1 := hhi'
 
 /-- **Layer 1**: the certificate chain proves `m` is a 1-bit position of `e−2`
-(i.e. `m` is in the nat set of `e−2`).  All arithmetic side conditions are pure
-`ℕ` computations, discharged by `native_decide` at each use site — the Lean
-Lean re-derives the relevant bits of `e−2` from the factorial series,
-independently of any external bit file. -/
+(i.e. `m` is in the nat set of `e−2`). All arithmetic side conditions are pure
+`ℕ` computations. Large generated certificates discharge them with
+`native_decide`; `KernelRepresentativeCerts` uses `decide +kernel` or `norm_num`.
+In either case, Lean re-derives the relevant bits of `e−2` from the factorial
+series, independently of any external bit file. -/
 theorem mem_natSet_eMinusTwo_of_cert (m n K K' : ℕ) (hm : 0 < m) (hn : 0 < n)
     (hbit : K = 2 * K' + 1)
     (hlo : K * n.factorial + 2 ^ (m + 1) * n.factorial ≤ 2 ^ m * expApproxNum n)

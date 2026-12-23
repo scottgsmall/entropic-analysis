@@ -8,17 +8,25 @@ Date: 2026-12-23 · Status: **[Formal]** Lean-checked in Lean · **[Computationa
 ## Scope
 
 This paper applies the repository's measure-theoretic entropy to
-(A) AI training efficiency and (B) AI inference efficiency, minimizing FLOPs and
-memory read/writes while accomplishing tasks. It defines the measure
-space, proves the finite-probability bridge to Shannon information, and gives a
-worked model-selection example.
+(A) AI training efficiency and (B) AI inference efficiency, minimizing logical
+FLOP and memory-operation counts while accomplishing tasks. It defines the measure
+space, proves the finite-probability bridge to Shannon information, separates
+utility from information, and provides both a worked example and a held-out
+evaluation harness. It does not yet establish physical hardware savings or
+real-model optimization performance.
 
 Files:
 
 - `HolarchicAnalysis/EntropyAI.lean` — general definitions and theorems.
+- `HolarchicAnalysis/EntropyAIUtility.lean` — expected utility, marginal utility,
+  and componentwise Pareto cost ordering.
+- `HolarchicAnalysis/EntropyAIInformation.lean` — finite MI nonnegativity,
+  symmetry, and precisely scoped deterministic processing results.
 - `HolarchicAnalysis/EntropyAIExample.lean` — exact four-task Lean example.
 - `scripts/ai_entropy_toy_model.py` — vectorized numerical cross-check with closed-form anchors.
-- `results/ai_entropy_toy_model.txt` — numerical output.
+- `scripts/ai_heldout_benchmark.py` — group-disjoint held-out evaluation harness.
+- `results/ai_entropy_toy_model.txt` — toy numerical output.
+- `results/ai_heldout_benchmark.txt` — explicitly labeled smoke-test output.
 
 ## 1. The measure space [Interpretation]
 
@@ -127,14 +135,21 @@ Lean definition: `mutualInformation`. Proved checks:
 - **`mutualInformation_comp_injective`: every injective recoding of `Y` also
   delivers exactly `H(Y)`**.
 
+`EntropyAIInformation.lean` additionally proves finite-MI nonnegativity and
+symmetry directly from the joint distribution and a finite Gibbs inequality.
+It also proves general deterministic post-processing,
+`I(Y; g ∘ Ŷ) ≤ I(Y; Ŷ)`, for arbitrary finite observables. Stochastic Markov
+kernels are not covered.
+
 The third result is a warning, not just an endpoint. If `Ŷ = flip(Y)` for a
 binary label flip, then `Ŷ` is always wrong, so accuracy is zero, yet
 `I(Y; Ŷ) = H(Y)`. `EntropyAIExample.lean` Lean-checks both facts for its
 `alwaysWrong` model. Therefore MI/cost is an **information diagnostic**, never a
 stand-alone task-efficiency metric.
 
-General nonnegativity and the data-processing inequality are standard
-information theory **[Known]**, but are not reproved in this first module.
+General stochastic data processing remains future work **[Known]**. The
+formal deterministic results and their exact scope are stated in
+`EntropyAIInformation.lean` rather than being implied by the toy example.
 
 ## 4. Cost and efficiency [Formal definitions]
 
@@ -163,19 +178,26 @@ Specializations:
 - `informationEfficiency = I(Y; Ŷ) / inferenceCost` — information per cost, not
   task utility per cost;
 - `accuracyEfficiency = accuracy / inferenceCost` — exact-match utility per cost;
+- `expectedUtilityEfficiency = expectedUtility / inferenceCost` — task-weighted
+  utility per cost, proved in `EntropyAIUtility.lean`;
 - `trainingInformationEfficiency =
   (I(Y; Ŷ_after) - I(Y; Ŷ_before)) / trainingCost` — an information-gain
-  diagnostic, not necessarily a utility gain.
+  diagnostic, not necessarily a utility gain;
+- `marginalTrainingUtilityEfficiency =
+  (EU_after - EU_before) / trainingCost` — marginal task-utility gain per cost.
 
-Training information gain can be negative; the definition does not hide that
-possibility.
+Training information and utility gains can be negative; the definitions do not
+hide that possibility. `EntropyAIUtility.lean` also proves componentwise Pareto
+cost dominance and the corresponding efficiency ordering.
 
 ### Landauer correction [Corrected]
 
 Landauer's principle bounds the heat dissipated by **erasing** a bit: at least
 `k_B T ln 2`. It does **not** automatically assign that cost to every memory
-read or write. FLOP and memory counters are useful work proxies, but joules
-require a hardware-specific energy model and measured erasure behavior.
+read or write. The held-out harness records **logical operation counts** under
+fixed rules, not DRAM traffic or hardware performance-counter measurements.
+Joules and physical memory traffic require a hardware-specific model and
+measurements.
 
 ## 5. Training as refinement: what is and is not proved [Formal]
 
@@ -194,6 +216,8 @@ of the finer observable; the pointwise repository-extropy version is
 unconditional. It does **not** follow that accuracy or target mutual information
 increases. Actual gradient training also need not produce nested observables.
 Refinement is a useful special case, not a universal model of learning.
+`marginalTrainingUtilityEfficiency` therefore evaluates utility gain directly
+instead of inferring it from information refinement.
 
 ## 6. Four-task worked example [Formal + Computational]
 
@@ -252,7 +276,33 @@ Numerical consistency checks and closed-form anchors:
 - perfect and always-wrong MI both agree with `log 2`;
 - all assertions passed. These are cross-checks, not independent proofs.
 
-## 7. Optimization procedure [Interpretation]
+## 7. Held-out evaluation harness [Computational smoke test]
+
+`scripts/ai_heldout_benchmark.py` provides the evaluation plumbing that the
+four-task example lacks:
+
+- group-disjoint train/validation/test splits with fixed seeds;
+- utility weights frozen from training data only, or supplied explicitly with
+  finite, nonnegative values and a positive finite scoring denominator;
+- constant, majority, fixed-seed random, and nearest-centroid predictors;
+- hand-checked logical FLOP/read/write counters and aggregate-cost efficiency;
+- paired bootstrap intervals for utility differences and Wilson intervals for
+  accuracy;
+- dataset/split hashes and a componentwise Pareto frontier;
+- external JSONL input through `--dataset`, with local paths and filenames
+  omitted from reports;
+- fail-closed process status when any inline self-check fails.
+
+The included arithmetic dataset is only a **smoke test**. Its 35 unit tests and
+eight inline counter checks pass, and repeated default runs are byte-identical.
+The demo's nearest-centroid score of 0.75 versus 0.45 for majority on its small
+test split is not evidence about real AI systems. Real model rankings require
+an external dataset and utility rubric; physical costs require hardware
+counters. Bootstrap and Wilson intervals describe split-level sampling noise,
+not generalization guarantees. External reports can contain dataset-derived
+label names and must be reviewed before publication.
+
+## 8. Optimization procedure [Interpretation]
 
 1. **Freeze a representative held-out task PMF.** Do not estimate efficiency on
    the training set alone.
@@ -276,16 +326,19 @@ Numerical consistency checks and closed-form anchors:
    is not utility. A tokenizer that produces more extropy can still produce a
    worse task model.
 
-## 8. Limitations and next formal targets
+## 9. Limitations and next formal targets
 
 - **[Known]** This finite model does not by itself provide generalization,
   sample-complexity, or optimization guarantees for neural networks.
-- **[Formal gap]** General mutual-information nonnegativity and
-  data-processing inequality are the next information-theoretic lemmas.
-- **[Formal gap]** Add task-weighted utility `u : Ω → ℝ` and expected-utility
-  efficiency for open-ended problem solving.
-- **[Computational gap]** Add confidence intervals for the empirical PMF and
-  for accuracy/MI estimates.
+- **[Formal]** Finite MI nonnegativity, symmetry, general deterministic
+  post-processing, task-weighted expected utility, marginal training utility,
+  and Pareto cost ordering are now proved.
+- **[Formal gap]** General stochastic data processing and a bridge to
+  mathlib's measure-theoretic `klDiv` remain future work.
+- **[Computational]** Split-level bootstrap and Wilson intervals are implemented.
+  Formal coverage, generalization, and sample-complexity guarantees remain open.
+- **[Computational gap]** Evaluate an external held-out dataset with a frozen
+  utility rubric and hardware-specific cost measurements.
 - **[Interpretation]** A tokenizer/features refinement theorem concerns
   information about `Ω`, not necessarily information about the target `Y`.
 - **[Corrected]** Mutual information is invariant under injective recodings;
@@ -294,14 +347,18 @@ Numerical consistency checks and closed-form anchors:
 - **[Corrected]** Do not infer joules from memory traffic without a hardware
   model; Landauer applies specifically to erasure.
 
-Highest-value next step: add task-weighted utility and utility-constrained
-efficiency, then evaluate a real held-out tokenizer/model comparison on the
-workstation. Prove mutual-information nonnegativity and data processing as
-secondary diagnostic tools, not as substitutes for task utility.
+Highest-value next step: evaluate a real held-out tokenizer/model comparison on
+the workstation using the new harness, a frozen utility rubric, and measured
+hardware costs. Keep information metrics as secondary diagnostics, not as
+substitutes for task utility.
 
 ## Verification commands
 
 ```bash
-lake build HolarchicAnalysis.EntropyAI HolarchicAnalysis.EntropyAIExample
+lake build HolarchicAnalysis.EntropyAI HolarchicAnalysis.EntropyAIExample \
+  HolarchicAnalysis.EntropyAIUtility HolarchicAnalysis.EntropyAIInformation
 scripts/.venv/bin/python scripts/ai_entropy_toy_model.py
+python3 -m unittest scripts/test_ai_heldout_benchmark.py
+scripts/.venv/bin/python scripts/ai_heldout_benchmark.py \
+  --out results/ai_heldout_benchmark.txt
 ```

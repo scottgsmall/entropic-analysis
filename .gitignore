@@ -3,6 +3,6 @@
 __pycache__/
 *.pyc
 *.log
-scripts/.venv/
+scripts/.venv
 *.bin
 results/*.bin

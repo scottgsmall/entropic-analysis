@@ -1,0 +1,56 @@
+HELD-OUT TASK-WEIGHTED UTILITY / LOGICAL-COST BENCHMARK
+Evidence label: HARNESS SMOKE TEST ONLY - NOT evidence about real AI systems. The built-in dataset is synthetic; external results depend on the supplied data. Logical operation counts are not hardware measurements. Real dataset and hardware measurement remain external.
+
+Dataset: built-in arithmetic DEMO dataset (SMOKE TEST ONLY, not real-AI evidence)
+Dataset SHA256: 2b8e3cfbdfc66a57da3e2e888cdae800aab19b58ac319a95dfa46e210621321d
+Split SHA256: c6929d46290f7cde0d7a95fa0af64d8c4eee67b0dd376daaa2ec484844c465ed
+Split seed: 20260101; bootstrap iterations: 2000 (fixed seed 20260102)
+Split sizes: train=60 rows/6 groups, validation=20 rows/2 groups, test=20 rows/2 groups
+Utility weight scheme: uniform (frozen from TRAIN only)
+Train label counts (the only data used to freeze weights): {"neg": 30, "pos": 30}
+Frozen utility weights: {"neg": 1.0, "pos": 1.0}
+Labels unseen in train score with the neutral default weight 1.0.
+
+SELF-CHECKS (logical op counters vs hand-computed values)
+  [PASS] constant ops: fit=(0, 0, 1) (hand: (0,0,1)), predict=(0, 1, 0) (hand: (0,1,0))
+  [PASS] majority ops: fit=(4, 5, 4) (hand: (4,5,4)), label='pos' (hand: 'pos')
+  [PASS] random ops + determinism: fit=(0, 0, 3) (hand: (0,0,3)), predict=(1, 2, 1) (hand: (1,2,1)), reproducible=True
+  [PASS] centroid ops: fit=(13, 21, 13) (hand: (13,21,13)), predict=(11, 10, 3) (hand: (11,10,3)), pred='x' (hand: 'x')
+  [PASS] wilson interval: got (0.236590, 0.763410) (hand: (0.236590, 0.763410))
+  [PASS] group-disjoint deterministic splits: sizes={'train': 60, 'validation': 20, 'test': 20} deterministic=True disjoint=True
+  [PASS] pareto frontier: frontier=['C', 'A'] (hand: ['C', 'A'])
+  [PASS] bootstrap determinism: ci=(0.0625, -0.0375, 0.175) reproducible=True
+  self-check summary: PASS
+
+PER-PREDICTOR RESULTS (logical counts, not hardware measurements)
+predictor,split,n,utility,accuracy,wilson_lo,wilson_hi,train_cost,infer_flops,infer_reads,infer_writes,agg_flops,agg_reads,agg_writes,agg_cost,utility_per_agg_cost
+constant:neg,validation,20,0.300000,0.300000,0.145475,0.518977,1,0,20,0,0,20,1,21,0.014286
+constant:neg,test,20,0.450000,0.450000,0.258195,0.657918,1,0,20,0,0,20,1,21,0.021429
+majority,validation,20,0.300000,0.300000,0.145475,0.518977,184,0,20,0,61,82,61,204,0.001471
+majority,test,20,0.450000,0.450000,0.258195,0.657918,184,0,20,0,61,82,61,204,0.002206
+random:seed20260101,validation,20,0.250000,0.250000,0.111860,0.468705,3,20,40,20,20,40,23,83,0.003012
+random:seed20260101,test,20,0.600000,0.600000,0.386578,0.781196,3,20,40,20,20,40,23,83,0.007229
+nearest_centroid,validation,20,0.900000,0.900000,0.698962,0.972134,674,220,200,60,404,506,244,1154,0.000780
+nearest_centroid,test,20,0.750000,0.750000,0.531295,0.888140,674,220,200,60,404,506,244,1154,0.000650
+
+PAIRED BOOTSTRAP UTILITY DIFFERENCES vs reference 'majority' (test split, per-row weighted utility contributions)
+predictor,mean_diff,ci_lo,ci_hi
+constant:neg,0.000000,0.000000,0.000000
+random:seed20260101,0.150000,-0.150000,0.450000
+nearest_centroid,0.300000,0.000000,0.550000
+
+PARETO FRONTIER (test split; axes: utility up, aggregate flops/reads/writes down)
+frontier: nearest_centroid, random:seed20260101, constant:neg
+dominated: majority
+  nearest_centroid: utility=0.750000 flops=404 reads=506 writes=244
+  random:seed20260101: utility=0.600000 flops=20 reads=40 writes=23
+  constant:neg: utility=0.450000 flops=0 reads=20 writes=1
+
+LIMITATIONS
+  - Logical FLOP/read/write counts follow fixed counting rules; they are not
+    measured hardware costs and say nothing about real energy or latency.
+  - The built-in arithmetic dataset is a smoke test of the plumbing only.
+  - Real evaluation needs an external JSONL dataset (--dataset) and real
+    hardware measurement, both external to this repository.
+  - Bootstrap and Wilson intervals quantify split-level sampling noise only.
+  - External reports can contain dataset-derived label names; review before publication.

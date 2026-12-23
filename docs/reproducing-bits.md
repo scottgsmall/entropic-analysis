@@ -52,7 +52,9 @@ scripts/.venv/bin/python scripts/compute_pi_bits.py \
 ```
 
 This uses the Hwang Chien-Lih formula, exact alternating-series bounds, binary
-splitting, a guard-bit interval check, and an independent Machin-formula reference.
+splitting, a guard-bit interval check, and a 256-bit classic-Machin reference.
+The full-prefix argument relies on the stated Hwang identity and those exact
+bounds; the short Machin comparison is not a full-length independent check.
 A quick validation uses `--max-bit 20` and a temporary output path.
 
 Expected SHA-256:
@@ -68,5 +70,43 @@ shasum -a 256 results/e2_bits_2pow31.bin results/pi_bits_2pow30.bin
 ```
 
 The hashes must match the values above. During publication preparation, both
-regenerations were verified byte-for-byte against the source artifacts. The
-verification record is in `PROVENANCE.md`.
+regenerations were verified byte-for-byte against the source artifacts. This
+establishes deterministic reproducibility, **not independent correctness of
+every bit**. The regeneration record is in `PROVENANCE.md`.
+
+## Independent prefix verification
+
+`scripts/verify_independent_prefixes.py` uses a separate trust base and different
+algorithms: MPFR `exp` for e−2 and classic Machin for π−3, with directed
+rounding. Exact rational/integer conversion happens only after the enclosure;
+nested floors then compare the claimed prefix. MPFR correct rounding is trusted,
+and the check covers only the stated prefix.
+
+```bash
+scripts/.venv/bin/python scripts/test_verify_independent_prefixes.py
+scripts/.venv/bin/python scripts/verify_independent_prefixes.py \
+  --max-bit 20 --with-tests
+```
+
+The routine report is `results/independent_prefix_verification.txt`. It pins the
+first `2^20` bits of both current artifacts and records the complete sanitized
+command, including `--with-tests`. The larger report
+`results/independent_prefix_verification_2pow24.txt` also passed, pinning the
+first `2^24` bits of both. To repeat that larger run:
+
+```bash
+scripts/.venv/bin/python scripts/verify_independent_prefixes.py \
+  --max-bit 24 --out results/independent_prefix_verification_2pow24.txt
+```
+
+The installed gmpy2 2.3.2 has a large-`mpq` floor counterexample. The verifier
+therefore uses exact numerator/denominator integer division, with regression
+tests that remain valid on versions where that external bug is fixed. Neither
+prefix report verifies bits beyond its stated `N`; byte-for-byte regeneration
+and independent prefix verification are complementary, different evidence.
+
+The verifier fails closed: a non-`PASS` prefix, expected-file-layout mismatch,
+cross-file difference, failed helper test, or empty target set produces a
+nonzero exit and an `overall verdict: FAIL` report. Local input/output paths are
+reduced to basenames in the recorded command and report, including OS error
+details on failed runs.

@@ -1,4 +1,5 @@
 import HolarchicAnalysis
+import HolarchicAnalysis.OpenProblems
 
 /-!
 # Axiom dependency audit
@@ -30,6 +31,13 @@ and generated `native_decide` axioms are reported explicitly by `#print axioms`.
 #print axioms PrimeSpectrumMaximumValue.coprimeSum_gt_half
 #print axioms EntropyAI.mutualInformation_comp_injective
 #print axioms EntropyAI.expectedExtropy_eq_shannonEntropy
+#print axioms EntropyAI.expectedUtility_correctnessUtility
+#print axioms EntropyAI.expectedUtilityEfficiency_nonneg
+#print axioms EntropyAI.mutualInformation_nonneg
+#print axioms EntropyAI.mutualInformation_symm
+#print axioms EntropyAI.mutualInformation_postprocess_le
+#print axioms KernelRepresentativeCerts.cert_eMinusTwo_prime3
+#print axioms KernelRepresentativeCerts.cert_piMinusThree_prime3
 #print axioms RealEntropy.primeSpectrumOfReal_liouville_infinite
 #print axioms HolarchicNatSet.Theory.piNatSetPrimeDivisorsInfinite
 #print axioms HolarchicNatSet.Theory.eNatSet_superpolynomial_of_factorial

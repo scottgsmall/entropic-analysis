@@ -5,7 +5,7 @@ abstract: >-
   Lean formalization and scripts are available under Apache-2.0. Documentation
   is available under CC-BY-4.0. Module-level author and AI-assistance
   attribution is preserved in the source files.
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-23
 authors:
   - family-names: Small

@@ -1,0 +1,60 @@
+===================================================================
+ Independent bit-prefix verification (MPFR directed rounding)
+===================================================================
+date: 2026-12-23T12:39:35-08:00
+platform: x86_64, Darwin 25.6.0
+python: 3.12.16  gmpy2: 2.3.2  MPFR: MPFR 4.2.2  GMP: GMP 6.3.0
+command: scripts/verify_independent_prefixes.py --max-bit 24 --guard 64 --slack 32 --out independent_prefix_verification_2pow24.txt
+overall verdict: PASS
+
+TRUST BASE: MPFR correct rounding (directed) is the independent
+trust base of this check: every exp/atan/arithmetic operation is
+correctly rounded toward -inf (lower endpoints) or +inf (upper).
+All post-enclosure steps (mpq conversion, scaling, floors, shifts,
+byte comparisons) are exact integer/rational arithmetic.
+The claimed files were computed by a different method (exact
+rational binary splitting; Hwang formula for pi-3), this run uses
+MPFR exp for e-2 and classic Machin for pi-3.
+SCOPE: this is a PREFIX CHECK, not a full-file verification; only
+the first N bits of each file are covered (see limitations below).
+
+parameters: N = 2^24 = 16,777,216 bits, guard = 64 (min 64), slack = 32, MPFR precision = N + guard + slack = 16,777,312 bits
+
+--- e2_bits_2pow31.bin (e-2, MPFR exp) ---
+path: e2_bits_2pow31.bin
+file size: 268,435,464 bytes -> Q_file = 2,147,483,712 bits  (expected 2^31 + 64 = 2,147,483,712: match)
+claimed prefix P = first 16,777,216 bits of file: head 0xb7e151628aed2a6a... popcount 8,389,330
+sha256 of first 2,097,152 bytes: 5e4a7efc0b83e60ff7c5a5dc416ded2f10599d02f013aa1463997c76ad7d15db
+MPFR precision used: 16,777,312 bits; enclosure width 2.00 ulps; scaled-integer width B - A = 0
+nested-floor shifted endpoints: [A>>64, B>>64] = [0xb7e151628aed2a6a..., 0xb7e151628aed2a6a...]  (pinned: True)
+verdict: PASS
+runtime: 5.07s
+
+--- pi_bits_2pow30.bin (pi-3, classic Machin) ---
+path: pi_bits_2pow30.bin
+file size: 134,217,736 bytes -> Q_file = 1,073,741,888 bits  (expected 2^30 + 64 = 1,073,741,888: match)
+claimed prefix P = first 16,777,216 bits of file: head 0x243f6a8885a308d3... popcount 8,392,205
+sha256 of first 2,097,152 bytes: 316dd6d4d7b71ecfebcd93ad8366cc5c12ab1fb5106b57a5282e0cb764bdbd48
+MPFR precision used: 16,777,312 bits; enclosure width 6.00 ulps; scaled-integer width B - A = 0
+nested-floor shifted endpoints: [A>>64, B>>64] = [0x243f6a8885a308d3..., 0x243f6a8885a308d3...]  (pinned: True)
+verdict: PASS
+runtime: 90.60s
+
+--- limitations (honest evidence labels) ---
+* Prefix check only: bits at positions > 16,777,216 in each file
+  are NOT verified by this run.  A PASS says nothing about the
+  remainder of any file.  Re-run with larger --max-bit to extend.
+* PASS-WEAK (if any) means the enclosure spanned a prefix boundary;
+  the claimed prefix is consistent but not pinned.  Increase
+  --guard/--slack and re-run to pin it.
+* Layout assumption: each file is the big-endian Q_file-bit window
+  (Q_file = 8 * filesize) of floor(2^Q_file * x); stream bit i is
+  bit i of x.  A shifted layout would fail the check.
+* MPFR correct rounding itself is trusted (documented MPFR
+  guarantee); it is the independent trust base, not a proof.
+* gmpy2 2.3.2 has a large-mpq floor counterexample; this verifier
+  avoids that call and floors via exact mpz numerator//denominator
+  division (floor_mpq), cross-validated against Python ints. The
+  helper tests also pass on versions where the external bug is fixed.
+* total runtime: 95.67s
+===================================================================
