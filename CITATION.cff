@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use the Lean formalization or software in this repository, please cite it as follows.
+title: "Entropic Analysis: Measure-Theoretic Entropy, Prime Spectra, and AI Efficiency"
+abstract: >-
+  Lean formalization and scripts are available under Apache-2.0. Documentation
+  is available under CC-BY-4.0. Module-level author and AI-assistance
+  attribution is preserved in the source files.
+version: 0.1.0
+date-released: 2026-12-23
+authors:
+  - family-names: Small
+    given-names: Scott G.
+repository-code: "https://github.com/scottgsmall/entropic-analysis"
+license: Apache-2.0
+keywords:
+  - entropy
+  - measure theory
+  - Lean 4
+  - prime spectrum
+  - information theory
+  - AI efficiency

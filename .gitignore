@@ -1,0 +1,8 @@
+/.lake
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+scripts/.venv/
+*.bin
+results/*.bin
