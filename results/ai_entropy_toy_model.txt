@@ -1,0 +1,12 @@
+Four-task EntropyAI numerical check (natural logs)
+model,accuracy,mutual_information_nats,total_cost,accuracy_per_cost,information_per_cost
+constant baseline,0.500000000000,0.000000000000,1.000000000000,0.500000000000,0.000000000000
+small model,0.750000000000,0.215761554339,4.000000000000,0.187500000000,0.053940388585
+perfect model,1.000000000000,0.693147180560,20.000000000000,0.050000000000,0.034657359028
+always-wrong flip,0.000000000000,0.693147180560,1.000000000000,0.000000000000,0.693147180560
+max |expected surprisal - Shannon entropy|: 0.000e+00
+max |direct MI - entropy-identity MI|: 5.551e-17
+small-model MI closed form: 0.215761554339
+Costs are normalized toy score units, not physical hardware measurements.
+WARNING: always-wrong flip wins MI/cost despite zero accuracy; MI is not task utility.
+PASS: all numerical assertions satisfied

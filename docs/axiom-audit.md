@@ -10,8 +10,8 @@ lake env lean scripts/Audit.lean
 
 The audited headline theorems for entropy conservation, refinement, atomic
 measures, vacuity, plateau dichotomy, smooth-set reduction, reciprocal sums,
-run theorems, witness counts, witness zeta, the coprime-sum lemma, and
-Liouville-constant infinitude report only:
+run theorems, witness counts, witness zeta, the coprime-sum lemma, AI mutual
+information, and Liouville-constant infinitude report only:
 
 ```text
 propext, Classical.choice, Quot.sound

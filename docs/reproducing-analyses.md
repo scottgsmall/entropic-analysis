@@ -73,6 +73,12 @@ scripts/.venv/bin/python scripts/prime_position_bits.py \
 This sieve covers all primes through the analyzed bit positions and can require
 substantial memory.
 
+## AI efficiency cross-check
+
+```bash
+scripts/.venv/bin/python scripts/ai_entropy_toy_model.py
+```
+
 ## Axiom audit
 
 ```bash

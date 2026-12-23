@@ -4,6 +4,7 @@ These are small textual outputs and curated data. They are evidence within
 stated finite bounds, not general theorems. Provenance and verification commands
 are in `docs/reproducing-analyses.md`.
 
+- `ai_entropy_toy_model.txt`: AI efficiency cross-check.
 - `spectrum_certification_e2.txt`, `spectrum_certification_pi.txt`: finite
   spectrum witnesses and run statistics after guard removal.
 - `bitstring_analysis_e2_2pow31.txt`, `bitstring_analysis_pi.txt`: large finite

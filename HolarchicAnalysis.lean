@@ -25,3 +25,4 @@ import HolarchicAnalysis.TopBitsNumVerification
 import HolarchicAnalysis.PrimeSpectrumMaximumValue
 import HolarchicAnalysis.PrimeSpectrumDiophantine
 import HolarchicAnalysis.SingletonSpectrumRulingOut
+import HolarchicAnalysis.EntropyAIExample

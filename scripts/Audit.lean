@@ -28,6 +28,8 @@ and generated `native_decide` axioms are reported explicitly by `#print axioms`.
 #print axioms KernelSpectrumCerts.witnessCount_eMinusTwo_ge_73
 #print axioms KernelSpectrumCerts.witnessCount_piMinusThree_ge_13
 #print axioms PrimeSpectrumMaximumValue.coprimeSum_gt_half
+#print axioms EntropyAI.mutualInformation_comp_injective
+#print axioms EntropyAI.expectedExtropy_eq_shannonEntropy
 #print axioms RealEntropy.primeSpectrumOfReal_liouville_infinite
 #print axioms HolarchicNatSet.Theory.piNatSetPrimeDivisorsInfinite
 #print axioms HolarchicNatSet.Theory.eNatSet_superpolynomial_of_factorial
