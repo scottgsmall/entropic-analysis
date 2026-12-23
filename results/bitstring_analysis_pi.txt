@@ -1,0 +1,12 @@
+loaded 1,073,741,824 bits from results/pi_bits_2pow30.bin
+[1] Mersenne cross-check: skipped (no reference file)
+[5] overall 1-bit density, first 2^30 positions: 0.500007
+[2] sieved 5,761,455 primes up to 100,000,000
+    PMH witnesses found for 5,760,908/5,761,455 primes (k <= 1000, positions <= 1,073,741,824)
+    witness-k distribution: k=1: 2,880,546, k=2: 1,438,579, k=3: 722,519, k=4: 359,902, k=5: 180,666, k=6: 89,556, k=7: 45,074, k=8: 22,303, k=9: 11,130, k=10: 5,599, k=11: 2,672, k=12: 1,238, k=13: 602, k=14: 281, k=15: 119, k=16: 64, k=17: 28, k=18: 15, k=19: 8, k=20: 3, k=21: 3, k=25: 1
+[2] PMH cross-check: skipped (no reference file)
+[3] v2(N!) positions, N = 2..10,000,000: 9,999,999 positions, 1-bit density = 50.0609%
+[4] Gap statistics, first 1,073,741,824 positions (536,878,096 one-bits):
+    max gap = 29 (at position 469,458,285), mean = 2.00, median = 1
+[1] Mersenne cross-check passed: True
+total runtime: 17.1s

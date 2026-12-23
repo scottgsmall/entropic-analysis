@@ -1,0 +1,20 @@
+# Included Result Files
+
+These are small textual outputs and curated data. They are evidence within
+stated finite bounds, not general theorems. Provenance and verification commands
+are in `docs/reproducing-analyses.md`.
+
+- `spectrum_certification_e2.txt`, `spectrum_certification_pi.txt`: finite
+  spectrum witnesses and run statistics after guard removal.
+- `bitstring_analysis_e2_2pow31.txt`, `bitstring_analysis_pi.txt`: large finite
+  PMH, density, and gap analyses.
+- `witness_count_curve.txt`, `witness_zeta_probe.txt`: finite numerical probes.
+- `prime_position_bits.txt`: prime-position bit statistics.
+- `pmh_verified_primes.txt`: 550 unique PMH witness records, primes 2 through
+  3989. The Lean modules contain 595 entries because 45 verification entries are
+  repeated. `scripts/verify_pmh_data.py` checks set equality and all 550 exact
+  witness conditions.
+- `mersenne_bits.txt`: 31 Mersenne-position checks for e−2.
+
+Binary inputs are regenerated using `docs/reproducing-bits.md`; analysis commands
+are in `docs/reproducing-analyses.md`. Runtime lines can vary by machine.

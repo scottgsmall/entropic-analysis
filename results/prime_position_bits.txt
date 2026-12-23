@@ -1,0 +1,36 @@
+=== e-2: results/e2_bits_2pow31.bin (N = 2^31 = 2,147,483,648) ===
+  primes <= N: 105,097,565; with bit_p = 1: 52,549,795 (50.0010%)
+  fraction bit_p=1 by prime decile:
+    decile 1: primes #1..#10,509,756 (p ~ 2..189,128,377): 50.0002%
+    decile 2: primes #10,509,757..#21,019,513 (p ~ 189,128,419..393,729,407): 49.9946%
+    decile 3: primes #21,019,514..#31,529,269 (p ~ 393,729,431..604,125,491): 50.0289%
+    decile 4: primes #31,529,270..#42,039,026 (p ~ 604,125,499..818,307,829): 50.0307%
+    decile 5: primes #42,039,027..#52,548,782 (p ~ 818,307,857..1,035,283,177): 49.9990%
+    decile 6: primes #52,548,783..#63,058,539 (p ~ 1,035,283,189..1,254,495,959): 49.9801%
+    decile 7: primes #63,058,540..#73,568,295 (p ~ 1,254,495,961..1,475,556,659): 50.0142%
+    decile 8: primes #73,568,296..#84,078,052 (p ~ 1,475,556,673..1,698,191,791): 50.0057%
+    decile 9: primes #84,078,053..#94,587,808 (p ~ 1,698,191,851..1,922,236,111): 49.9732%
+    decile 10: primes #94,587,809..#105,097,565 (p ~ 1,922,236,159..2,147,483,647): 49.9830%
+
+=== pi-3: results/pi_bits_2pow30.bin (N = 2^30 = 1,073,741,824) ===
+  primes <= N: 54,400,028; with bit_p = 1: 27,202,488 (50.0045%)
+  fraction bit_p=1 by prime decile:
+    decile 1: primes #1..#5,440,002 (p ~ 2..94,088,329): 50.0134%
+    decile 2: primes #5,440,003..#10,880,005 (p ~ 94,088,333..196,193,941): 49.9644%
+    decile 3: primes #10,880,006..#16,320,008 (p ~ 196,193,953..301,319,197): 50.0077%
+    decile 4: primes #16,320,009..#21,760,011 (p ~ 301,319,279..408,398,707): 50.0002%
+    decile 5: primes #21,760,012..#27,200,014 (p ~ 408,398,713..516,940,141): 50.0261%
+    decile 6: primes #27,200,015..#32,640,016 (p ~ 516,940,147..626,615,203): 50.0016%
+    decile 7: primes #32,640,017..#38,080,019 (p ~ 626,615,207..737,266,109): 50.0167%
+    decile 8: primes #38,080,020..#43,520,022 (p ~ 737,266,129..848,728,241): 50.0154%
+    decile 9: primes #43,520,023..#48,960,025 (p ~ 848,728,253..960,921,823): 49.9943%
+    decile 10: primes #48,960,026..#54,400,028 (p ~ 960,921,833..1,073,741,789): 50.0056%
+
+=== Approximant mod-p structure (proposed Lean lemma) ===
+  p=2: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  p=3: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  p=5: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  p=7: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  p=11: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  p=13: A_N mod p == sum of falling factorials: checked; periodic in N mod p: True
+  all checks passed: True

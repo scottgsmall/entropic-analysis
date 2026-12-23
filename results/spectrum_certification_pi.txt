@@ -1,0 +1,15 @@
+=== pi-3: 1073741824 bits (2^30; 64 guard bits removed) ===
+
+max one-run length: 30 at positions (207861698, 207861727)
+  -> certifies all primes <= 30 in spectrum (run theorem)
+1-bit counts |S ∩ [1,2^k]|: 2^10:501, 2^20:524044, 2^30:536878096
+
+primes with witnesses: 348513 (largest prime with witness: 4999999)
+largest P such that ALL primes <= P are certified: 4999999
+first prime without witness: None
+
+witnesses with m <= 66 (Lean-verifiable range): 13 primes
+primes <= 66 WITHOUT small witness: [17, 31, 37, 59, 61]
+
+witness table (p: m) for p <= 200:
+2:6, 3:3, 5:15, 7:14, 11:11, 13:13, 17:68, 19:19, 23:23, 29:29, 31:93, 37:148, 41:41, 43:43, 47:47, 53:53, 59:472, 61:122, 67:134, 71:71, 73:292, 79:237, 83:249, 89:267, 97:291, 101:606, 103:103, 107:107, 109:327, 113:226, 127:381, 131:131, 137:411, 139:417, 149:149, 151:453, 157:314, 163:163, 167:334, 173:173, 179:179, 181:362, 191:382, 193:386, 197:197, 199:398

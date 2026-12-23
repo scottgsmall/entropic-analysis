@@ -1,0 +1,82 @@
+=== e-2 ===
+primes with first witness computed: 664579 (p <= 10000000)
+n, W(n), pi(n), W/pi:
+  n=      100: W=      21  pi(n)=      25  ratio=0.8400
+  n=     1000: W=     127  pi(n)=     168  ratio=0.7560
+  n=    10000: W=     876  pi(n)=    1229  ratio=0.7128
+  n=   100000: W=    6823  pi(n)=    9592  ratio=0.7113
+  n=  1000000: W=   55748  pi(n)=   78498  ratio=0.7102
+  n= 10000000: W=  469014  pi(n)=  664579  ratio=0.7057
+W(0..200) (first 30): [0, 0, 0, 1, 2, 2, 2, 3, 3, 3, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6]
+k, Delta^k W(0), |Delta^k|^(1/k):
+  k=  0: |Delta^k|=           0  root=0.0000
+  k=  1: |Delta^k|=           0  root=0.0000
+  k=  2: |Delta^k|=           0  root=0.0000
+  k=  3: |Delta^k|=           1  root=1.0000
+  k=  4: |Delta^k|=           2  root=1.1892
+  k=  5: |Delta^k|=           2  root=1.1487
+  k=  6: |Delta^k|=           0  root=0.0000
+  k=  7: |Delta^k|=           4  root=1.2190
+  k=  8: |Delta^k|=           7  root=1.2754
+  k=  9: |Delta^k|=           0  root=0.0000
+  k= 10: |Delta^k|=          35  root=1.4269
+  k= 11: |Delta^k|=         126  root=1.5522
+  k= 12: |Delta^k|=         308  root=1.6121
+  k= 13: |Delta^k|=         616  root=1.6390
+  k= 14: |Delta^k|=        1079  root=1.6468
+  k= 15: |Delta^k|=        1729  root=1.6438
+  k= 16: |Delta^k|=        2653  root=1.6368
+  k= 17: |Delta^k|=        4136  root=1.6321
+  k= 18: |Delta^k|=        6970  root=1.6350
+  k= 19: |Delta^k|=       13039  root=1.6466
+  k= 20: |Delta^k|=       26334  root=1.6635
+  k= 30: |Delta^k|=    10463026  root=1.7139
+  k= 40: |Delta^k|= 14445495636  root=1.7947
+  k= 50: |Delta^k|=44082704059716  root=1.8745
+  k= 75: |Delta^k|=4110628666486761251165  root=1.9417
+  k=100: |Delta^k|=88495079915952121496218019440  root=1.9475
+  k=150: |Delta^k|=14285458584189711833277959305236406632954666  root=1.9395
+  k=200: |Delta^k|=136642999879499431429491594142152773168443013713825706816224  root=1.9755
+max |Delta^k|^(1/k) for k in [50,200]: 1.9755  (pi = 3.1416)
+
+=== pi-3 ===
+primes with first witness computed: 664579 (p <= 10000000)
+n, W(n), pi(n), W/pi:
+  n=      100: W=      16  pi(n)=      25  ratio=0.6400
+  n=     1000: W=     121  pi(n)=     168  ratio=0.7202
+  n=    10000: W=     904  pi(n)=    1229  ratio=0.7356
+  n=   100000: W=    6833  pi(n)=    9592  ratio=0.7124
+  n=  1000000: W=   55543  pi(n)=   78498  ratio=0.7076
+  n= 10000000: W=  468982  pi(n)=  664579  ratio=0.7057
+W(0..200) (first 30): [0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 9]
+k, Delta^k W(0), |Delta^k|^(1/k):
+  k=  0: |Delta^k|=           0  root=0.0000
+  k=  1: |Delta^k|=           0  root=0.0000
+  k=  2: |Delta^k|=           0  root=0.0000
+  k=  3: |Delta^k|=           1  root=1.0000
+  k=  4: |Delta^k|=           3  root=1.3161
+  k=  5: |Delta^k|=           6  root=1.4310
+  k=  6: |Delta^k|=           9  root=1.4422
+  k=  7: |Delta^k|=           9  root=1.3687
+  k=  8: |Delta^k|=           0  root=0.0000
+  k=  9: |Delta^k|=          28  root=1.4481
+  k= 10: |Delta^k|=          90  root=1.5683
+  k= 11: |Delta^k|=         206  root=1.6231
+  k= 12: |Delta^k|=         396  root=1.6462
+  k= 13: |Delta^k|=         659  root=1.6475
+  k= 14: |Delta^k|=         911  root=1.6270
+  k= 15: |Delta^k|=         832  root=1.5656
+  k= 16: |Delta^k|=         470  root=1.4689
+  k= 17: |Delta^k|=        5140  root=1.6531
+  k= 18: |Delta^k|=       17884  root=1.7229
+  k= 19: |Delta^k|=       48400  root=1.7643
+  k= 20: |Delta^k|=      115824  root=1.7914
+  k= 30: |Delta^k|=   117660540  root=1.8579
+  k= 40: |Delta^k|=126564364612  root=1.8948
+  k= 50: |Delta^k|=100819345865294  root=1.9058
+  k= 75: |Delta^k|=2669679211223148245228  root=1.9306
+  k=100: |Delta^k|=108966505006904353070535340774  root=1.9515
+  k=150: |Delta^k|=14380616296603146798891033264770975400654339  root=1.9396
+  k=200: |Delta^k|=97802033320560299459964150188497817379225641441667357274501  root=1.9722
+max |Delta^k|^(1/k) for k in [50,200]: 1.9722  (pi = 3.1416)
+
