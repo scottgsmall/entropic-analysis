@@ -1,6 +1,18 @@
 # Provenance and Verification Record
 
-## Release `v0.3.0` — technically verified release candidate
+## Release `v0.3.1` — provenance correction
+
+This documentation/metadata-only release corrects the `v0.3.0` candidate-status
+wording in new public history. It changes no Lean source, scripts, numerical
+evidence, or curated research content. Public `v0.3.0` commit
+`4966b793df6a1ab13e7d4cb7659a6cb97676277c` (tree
+`4ca02f87a49f90405de49efea549c007f144ad20`) and annotated tag object
+`b64c1d04ddc4f30edab3ef9e9487b25a6867d29b` remain unchanged. The exact
+`v0.3.1` source is that public commit plus corrections to `PROVENANCE.md`,
+`CITATION.cff`, and `lakefile.toml` only. Approval and publication identifiers
+for the corrective commit are intentionally omitted from this file.
+
+## Release `v0.3.0` — published and fresh-clone verified
 
 Validated research content commit:
 `ea7929c236308dee3c7a9adec4b17e5c6b5cd598` (tree
@@ -12,24 +24,31 @@ commit `92a9d9ad33165e008222e4ea1fbfa280916d46d0` (tree
 `4c5efbed0dbc8b1e15cd6fe7c35b9624fad61e9f`) is the exact source HEAD for this
 candidate. The exact source/content/metadata/integration/candidate-record
 hashes in this record are approved release provenance; unrelated private
-identifiers remain excluded.
+identifiers remain excluded. Scott approved exact staged tree
+`4ca02f87a49f90405de49efea549c007f144ad20` and the release notes. Public commit
+`4966b793df6a1ab13e7d4cb7659a6cb97676277c` (the same tree) and annotated tag
+object `b64c1d04ddc4f30edab3ef9e9487b25a6867d29b` are published.
 
 ### Source snapshot (`v0.3.0`)
 
-This candidate starts from public
-`329a43bcd7ef5f60252862b3711dd4d8268c7da5` (`v0.2.0`) and applies only the
+The `v0.3.0` release started from public
+`329a43bcd7ef5f60252862b3711dd4d8268c7da5` (`v0.2.0`) and applied only the
 explicit 11-addition/10-modification manifest from the recorded private source.
 It has no deletions and does not copy the private root, private notes, research
-plans, release-control records, caches, or exploratory history. The proposed
-annotated tag is `v0.3.0`.
+plans, release-control records, caches, or exploratory history. Public commit
+`4966b793df6a1ab13e7d4cb7659a6cb97676277c` has that base as its sole parent;
+annotated tag `v0.3.0` has tag object
+`b64c1d04ddc4f30edab3ef9e9487b25a6867d29b`.
 
 The release adds deterministic distributed-assignment formalization, exact
 examples, numerical and simulator evidence, and a finite static measure-space
 design paper. Independent private content reviews and actual public-candidate
 reviews report no remaining findings after revision. All technical candidate
-gates have passed. Exact release approval and publication remain separate
-actions; the private ledger records the public commit, annotated tag, and
-fresh-clone evidence after those actions.
+gates passed. Scott approved the exact tree and release notes; public commit
+`4966b793df6a1ab13e7d4cb7659a6cb97676277c` and annotated tag `v0.3.0` were
+pushed. Fresh-clone verification matched HEAD/tree and passed a 3,147-job
+zero-warning build, a 2,829-job opt-in build, identical audits, and all
+numerical/static checks.
 
 ## Corrective record for `v0.2.0`
 
@@ -103,7 +122,7 @@ rounding; see `docs/reproducing-bits.md`.
 - Independent code, simulator, paper, measure-theory, and measure-application
   reviews report no remaining content findings after revision.
 
-### Public candidate for `v0.3.0`
+### Publication and fresh-clone verification for `v0.3.0`
 
 - Clean curated build: **3,155 jobs with zero warnings**. The opt-in open-problem
   build completed 2,829 jobs. The default root contains 50 modules with no axiom
@@ -121,8 +140,13 @@ rounding; see `docs/reproducing-bits.md`.
   and artifact scans passed. No symlinks, binary files, files over 1 MB, or
   packaging bytecode caches remain.
 - Independent publication and synchronization reviews report no remaining
-  findings after correction. Exact release approval, public commit/tag, push,
-  and fresh-clone verification are separate release actions recorded privately.
+  findings after correction. Scott approved exact tree
+  `4ca02f87a49f90405de49efea549c007f144ad20` and the release notes. Public
+  commit `4966b793df6a1ab13e7d4cb7659a6cb97676277c` and tag object
+  `b64c1d04ddc4f30edab3ef9e9487b25a6867d29b` are published; remote `main` and
+  the peeled tag match. A fresh clone matched HEAD/tree and passed a 3,147-job
+  zero-warning build, a 2,829-job opt-in build, identical audits, and all
+  numerical/static checks.
 
 ## Licenses and attribution
 
