@@ -35,7 +35,8 @@ and private review drafts are never promotion candidates.
    expected files. Keep exploratory material in the research worktree.
 4. Prefer small modules and scripts with understandable interfaces. Run builds
    and numerical checks on the author's workstation. Bold conjectures are
-   welcome, but every claim must be labeled **[Formal]**, **[Computational]**,
+   welcome, but every claim must be labeled **[Formal]**, **[Definition]**,
+   **[Proof]** (mathematical rather than Lean-checked), **[Known]**, **[Computational]**,
    **[Conjecture]**, **[Interpretation]**, or **[Corrected]** as appropriate.
 5. Do not insert `sorry` or `admit` into a promotion candidate. Keep open
    assumptions in the opt-in `HolarchicAnalysis/OpenProblems.lean` module, not

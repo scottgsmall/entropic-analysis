@@ -8,6 +8,9 @@ claim in the research program has been proved.
 
 - **[Formal]** proved in Lean; `native_decide` and open-axiom dependencies are
   disclosed in `docs/axiom-audit.md`.
+- **[Definition]** new terminology in an accompanying paper.
+- **[Proof]** a mathematical proof written out in an accompanying paper, not a Lean
+  kernel check.
 - **[Known]** established mathematics or physics cited from the literature.
 - **[Computational]** checked by an included script within stated bounds.
 - **[Open]** not proved; finite evidence must not be read as a general theorem.
@@ -24,6 +27,10 @@ claim in the research program has been proved.
 | Finite spectrum iff prime-reveal plateau | **[Formal]** | Proved for the stated real-number hypotheses in `PlateauDichotomy.lean`. |
 | Expected extropy equals Shannon entropy | **[Formal]** | Proved on finite task spaces with positive realized fibers. |
 | Expected utility and Pareto cost ordering | **[Formal]** | Proved in `EntropyAIUtility.lean`; physical hardware savings are not claimed. |
+| Distributed-assignment information and adoption algebra | **[Formal]** | Proved in `DistributedAssignment.lean` for deterministic decoders and normalized costs; physical costs are not derived from entropy. |
+| Two-task `log 2` example and conditional cost threshold | **[Formal]** | Exact Lean proofs in `DistributedAssignmentExample.lean`, using normalized toy units. |
+| Distributed scheduler simulator | **[Computational]** | Fifteen tests pass and four deterministic scenarios completed; controllers are heuristics, smaller-run ranking disagreements are recorded, and included simulated-run cost is not full-lifecycle VOI. |
+| Static measure-space design theory | **[Proof]** | Mathematical results in `papers/measure-space-design.md` for finite static models; not Lean-formalized, with dynamic, causal, continuous, and estimated-model extensions open. |
 | MI nonnegativity, symmetry, and deterministic DPI | **[Formal]** | Proved for arbitrary finite observables in `EntropyAIInformation.lean`; stochastic channels remain open. |
 | Representative kernel-checked spectrum certificates | **[Formal]** | Twelve small representatives use only standard logical axioms; larger generated certificates retain native trust assumptions. |
 | Prime spectrum of e−2 is infinite | **[Open]** | Finite certificates and computations do not prove the general statement. |

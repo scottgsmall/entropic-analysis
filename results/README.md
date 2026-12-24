@@ -7,6 +7,11 @@ are in `docs/reproducing-analyses.md`.
 - `ai_entropy_toy_model.txt`: AI efficiency cross-check.
 - `ai_heldout_benchmark.txt`: deterministic held-out harness smoke test; not
   evidence about real AI systems or physical hardware costs.
+- `distributed_assignment_example.txt`: vectorized numerical cross-check of the exact
+  two-task assignment example.
+- `distributed_assignment_simulator.txt`: four-scenario heuristic scheduler comparison;
+  not evidence of globally optimal assignment.
+- `distributed_assignment_axioms.txt`: target-specific Lean axiom dependency report.
 - `independent_prefix_verification.txt`: independent MPFR prefix checks through
   `2^20` bits, including helper-test results and an explicit overall verdict.
 - `independent_prefix_verification_2pow24.txt`: independent MPFR prefix checks

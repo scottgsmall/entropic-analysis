@@ -1,12 +1,14 @@
 cff-version: 1.2.0
 message: If you use the Lean formalization or software in this repository, please cite it as follows.
-title: "Entropic Analysis: Measure-Theoretic Entropy, Prime Spectra, and AI Efficiency"
+title: "Entropic Analysis: Entropy, Prime Spectra, AI Efficiency, and Distributed Assignment"
 abstract: >-
-  Lean formalization and scripts are available under Apache-2.0. Documentation
-  is available under CC-BY-4.0. Module-level author and AI-assistance
-  attribution is preserved in the source files.
-version: 0.2.0
-date-released: 2026-12-23
+  Lean formalization and scripts for measure-theoretic entropy, prime spectra,
+  AI efficiency, and distributed task assignment are available under Apache-2.0.
+  Documentation, including a finite static measure-space design theory, is
+  available under CC-BY-4.0. Module-level author and AI-assistance attribution
+  is preserved in the source files.
+version: 0.3.0
+date-released: 2026-12-24
 authors:
   - family-names: Small
     given-names: Scott G.
@@ -19,3 +21,5 @@ keywords:
   - prime spectrum
   - information theory
   - AI efficiency
+  - distributed assignment
+  - decision theory

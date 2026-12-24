@@ -1,0 +1,84 @@
+'DistributedAssignment.mutualInformation_localAssignment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.mutualInformation_localObservation_le_augmented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignment.expectedSurprisal_localObservation_le_augmented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignment.mutualInformation_localAssignment_le_augmented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignment.mutualInformation_globalAssignment_le_augmented' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignment.augmentedInformationGain_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.expectedExtropy_localAssignment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.totalOverhead_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.expectedExecutionCost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.netBenefit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.positive_netBenefit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignment.netBenefit_le_of_information_cost_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignment.netBenefit_nonpos_of_information_cost_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.prob_uniformTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.outputProb_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.expectedSurprisal_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.mutualInformation_localObservation_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.mutualInformation_localAssignment_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.embedTarget_injective' depends on axioms: [propext]
+'DistributedAssignmentExample.mutualInformation_augmentedObservation_eq_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.augmentedInformationGain_eq_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.globalAssignment_eq_target' depends on axioms: [propext, Quot.sound]
+'DistributedAssignmentExample.mutualInformation_globalAssignment_eq_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.expectedExecutionCost_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.expectedExecutionCost_expensive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.expectedExecutionCost_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.utilityGain_baseline_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.utilityGain_baseline_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.executionSavings_baseline_expensive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.executionSavings_baseline_cheap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.overheadIncrement_baseline_expensive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.overheadIncrement_baseline_cheap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.netValue_baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.netValue_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.netValue_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.netBenefit_baseline_expensive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.netBenefit_baseline_cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistributedAssignmentExample.positive_netBenefit_baseline_cheap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.nonpositive_netBenefit_baseline_expensive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.executionSavings_le_two_mul_informationGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.two_mul_informationGain_le_overheadIncrement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DistributedAssignmentExample.netBenefit_expensive_of_information_cost_dominates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,129 @@
+Two-worker distributed-assignment simulator
+32 batches × 20,000 tasks; common random support rows across policies
+Times are ms; throughput is tasks/s; mean±sd is across batches
+Offline PMF/service/cost estimates only; no evaluation-based controller selection
+Negative latency differences favor the candidate; positive throughput differences favor it
+
+## low-overhead
+H(T)=1.386294361 nats; H(L)=0.693147181; I(T;L)=0.693147181; I(T;(L,G))=1.386294361; delta-I=0.693147181
+estimated global benefit vs best non-global=4199.450 ms/batch; global admitted=True; adaptive selects global; entropy-gated selects global
+Offline estimates ms/batch: round-robin=35100.250, static=35100.450, local=15700.550, global=11501.100
+main ranking agreement=True; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'round-robin', 'static')
+static worker-0 count=10000/20000; round-robin worker-0 count=10000; local decoder=[1, 0]; global decoder=[1, 0, 1, 0]
+
+policy,makespan_ms_mean±sd,mean_completion_ms_mean±sd,p95_completion_ms_mean±sd,throughput_tasks_per_s_mean±sd
+ranking check seed=11 agreement=False; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'static', 'round-robin')
+ranking check seed=101 agreement=True; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'round-robin', 'static')
+ranking check seed=1009 agreement=False; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'static', 'round-robin')
+ranking check seed=10007 agreement=False; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'static', 'round-robin')
+ranking check seed=100003 agreement=True; estimated=('global', 'local', 'round-robin', 'static'); simulated=('global', 'local', 'round-robin', 'static')
+round-robin,35219.781 ± 248.615,17522.770 ± 105.862,33292.882 ± 237.709,567.890 ± 4.008
+static,35250.544 ± 352.684,17513.615 ± 179.652,33286.589 ± 291.038,567.422 ± 5.671
+local,15817.572 ± 85.993,7851.974 ± 16.471,14919.616 ± 29.170,1264.453 ± 6.854
+global,11550.011 ± 35.958,5751.733 ± 0.221,10926.057 ± 0.000,1731.616 ± 5.375
+adaptive→global,11550.011 ± 35.958,5751.733 ± 0.221,10926.057 ± 0.000,1731.616 ± 5.375
+entropy-gated→global,11550.011 ± 35.958,5751.733 ± 0.221,10926.057 ± 0.000,1731.616 ± 5.375
+
+paired difference (candidate − round-robin),metric,mean±sd
+entropy-gated,makespan_ms,-23669.770 ± 249.380
+entropy-gated,mean_completion_ms,-11771.036 ± 105.848
+entropy-gated,p95_completion_ms,-22366.824 ± 237.709
+entropy-gated,throughput_tasks_per_s,1163.726 ± 6.538
+adaptive,makespan_ms,-23669.770 ± 249.380
+adaptive,mean_completion_ms,-11771.036 ± 105.848
+adaptive,p95_completion_ms,-22366.824 ± 237.709
+adaptive,throughput_tasks_per_s,1163.726 ± 6.538
+entropy-gated − adaptive,makespan_ms,0.000 ± 0.000
+
+## high-overhead
+H(T)=1.386294361 nats; H(L)=0.693147181; I(T;L)=0.693147181; I(T;(L,G))=1.386294361; delta-I=0.693147181
+estimated global benefit vs best non-global=-19304.650 ms/batch; global admitted=False; adaptive selects local; entropy-gated selects local
+Offline estimates ms/batch: round-robin=35100.250, static=35100.450, local=15700.550, global=35005.200
+main ranking agreement=True; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'global', 'round-robin', 'static')
+static worker-0 count=10000/20000; round-robin worker-0 count=10000; local decoder=[1, 0]; global decoder=[1, 0, 1, 0]
+
+policy,makespan_ms_mean±sd,mean_completion_ms_mean±sd,p95_completion_ms_mean±sd,throughput_tasks_per_s_mean±sd
+ranking check seed=11 agreement=False; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'static', 'round-robin', 'global')
+ranking check seed=101 agreement=False; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'round-robin', 'static', 'global')
+ranking check seed=1009 agreement=False; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'static', 'global', 'round-robin')
+ranking check seed=10007 agreement=False; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'global', 'static', 'round-robin')
+ranking check seed=100003 agreement=False; estimated=('local', 'global', 'round-robin', 'static'); simulated=('local', 'round-robin', 'global', 'static')
+round-robin,35219.781 ± 248.615,17522.770 ± 105.862,33292.882 ± 237.709,567.890 ± 4.008
+static,35250.544 ± 352.684,17513.615 ± 179.652,33286.589 ± 291.038,567.422 ± 5.671
+local,15817.572 ± 85.993,7851.974 ± 16.471,14919.616 ± 29.170,1264.453 ± 6.854
+global,35154.059 ± 109.437,17507.232 ± 0.671,33255.175 ± 0.000,568.930 ± 1.766
+adaptive→local,15817.572 ± 85.993,7851.974 ± 16.471,14919.616 ± 29.170,1264.453 ± 6.854
+entropy-gated→local,15817.572 ± 85.993,7851.974 ± 16.471,14919.616 ± 29.170,1264.453 ± 6.854
+
+paired difference (candidate − round-robin),metric,mean±sd
+entropy-gated,makespan_ms,-19402.209 ± 276.869
+entropy-gated,mean_completion_ms,-9670.796 ± 112.397
+entropy-gated,p95_completion_ms,-18373.266 ± 249.091
+entropy-gated,throughput_tasks_per_s,696.563 ± 8.510
+adaptive,makespan_ms,-19402.209 ± 276.869
+adaptive,mean_completion_ms,-9670.796 ± 112.397
+adaptive,p95_completion_ms,-18373.266 ± 249.091
+adaptive,throughput_tasks_per_s,696.563 ± 8.510
+entropy-gated − adaptive,makespan_ms,0.000 ± 0.000
+
+## independent-zero-information
+H(T)=1.386294361 nats; H(L)=0.693147181; I(T;L)=0.000000000; I(T;(L,G))=0.000000000; delta-I=0.000000000
+estimated global benefit vs best non-global=-24904.950 ms/batch; global admitted=False; adaptive selects round-robin; entropy-gated selects round-robin
+Offline estimates ms/batch: round-robin=35100.250, static=35100.450, local=35700.550, global=60005.200
+main ranking agreement=True; estimated=('round-robin', 'static', 'local', 'global'); simulated=('round-robin', 'static', 'local', 'global')
+static worker-0 count=10000/20000; round-robin worker-0 count=10000; local decoder=[1, 0]; global decoder=[1, 0]
+
+policy,makespan_ms_mean±sd,mean_completion_ms_mean±sd,p95_completion_ms_mean±sd,throughput_tasks_per_s_mean±sd
+ranking check seed=11 agreement=False; estimated=('round-robin', 'static', 'local', 'global'); simulated=('static', 'round-robin', 'local', 'global')
+ranking check seed=101 agreement=True; estimated=('round-robin', 'static', 'local', 'global'); simulated=('round-robin', 'static', 'local', 'global')
+ranking check seed=1009 agreement=False; estimated=('round-robin', 'static', 'local', 'global'); simulated=('static', 'round-robin', 'local', 'global')
+ranking check seed=10007 agreement=False; estimated=('round-robin', 'static', 'local', 'global'); simulated=('static', 'round-robin', 'local', 'global')
+ranking check seed=100003 agreement=True; estimated=('round-robin', 'static', 'local', 'global'); simulated=('round-robin', 'static', 'local', 'global')
+round-robin,35219.781 ± 248.615,17522.770 ± 105.862,33292.882 ± 237.709,567.890 ± 4.008
+static,35250.544 ± 352.684,17513.615 ± 179.652,33286.589 ± 291.038,567.422 ± 5.671
+local,36023.054 ± 286.486,17904.313 ± 138.497,33944.551 ± 222.335,555.234 ± 4.412
+global,60443.403 ± 318.118,30060.660 ± 138.228,57028.789 ± 227.375,330.897 ± 1.743
+adaptive→round-robin,35219.781 ± 248.615,17522.770 ± 105.862,33292.882 ± 237.709,567.890 ± 4.008
+entropy-gated→round-robin,35219.781 ± 248.615,17522.770 ± 105.862,33292.882 ± 237.709,567.890 ± 4.008
+
+paired difference (candidate − round-robin),metric,mean±sd
+entropy-gated,makespan_ms,0.000 ± 0.000
+entropy-gated,mean_completion_ms,0.000 ± 0.000
+entropy-gated,p95_completion_ms,0.000 ± 0.000
+entropy-gated,throughput_tasks_per_s,0.000 ± 0.000
+adaptive,makespan_ms,0.000 ± 0.000
+adaptive,mean_completion_ms,0.000 ± 0.000
+adaptive,p95_completion_ms,0.000 ± 0.000
+adaptive,throughput_tasks_per_s,0.000 ± 0.000
+entropy-gated − adaptive,makespan_ms,0.000 ± 0.000
+
+## zero-information-cost-counterexample
+H(T)=1.386294361 nats; H(L)=0.693147181; I(T;L)=0.000000000; I(T;(L,G))=0.000000000; delta-I=0.000000000
+estimated global benefit vs best non-global=1000.140 ms/batch; global admitted=False; adaptive selects global; entropy-gated selects round-robin
+Offline estimates ms/batch: round-robin=36000.250, static=36000.450, local=85200.550, global=35000.110
+main ranking agreement=True; estimated=('global', 'round-robin', 'static', 'local'); simulated=('global', 'round-robin', 'static', 'local')
+static worker-0 count=10000/20000; round-robin worker-0 count=10000; local decoder=[1, 0]; global decoder=[1, 0]
+
+policy,makespan_ms_mean±sd,mean_completion_ms_mean±sd,p95_completion_ms_mean±sd,throughput_tasks_per_s_mean±sd
+ranking check seed=11 agreement=False; estimated=('global', 'round-robin', 'static', 'local'); simulated=('global', 'static', 'round-robin', 'local')
+ranking check seed=101 agreement=True; estimated=('global', 'round-robin', 'static', 'local'); simulated=('global', 'round-robin', 'static', 'local')
+ranking check seed=1009 agreement=False; estimated=('global', 'round-robin', 'static', 'local'); simulated=('global', 'static', 'round-robin', 'local')
+ranking check seed=10007 agreement=False; estimated=('global', 'round-robin', 'static', 'local'); simulated=('global', 'static', 'round-robin', 'local')
+ranking check seed=100003 agreement=False; estimated=('global', 'round-robin', 'static', 'local'); simulated=('round-robin', 'global', 'static', 'local')
+round-robin,36119.781 ± 248.615,17972.815 ± 105.862,34148.209 ± 237.461,553.739 ± 3.811
+static,36150.544 ± 352.684,17963.660 ± 179.652,34141.872 ± 291.893,553.293 ± 5.392
+local,85765.777 ± 391.067,42658.076 ± 137.954,80963.417 ± 227.317,233.198 ± 1.064
+global,35319.423 ± 286.366,17553.860 ± 138.505,33279.020 ± 222.934,566.297 ± 4.587
+adaptive→global,35319.423 ± 286.366,17553.860 ± 138.505,33279.020 ± 222.934,566.297 ± 4.587
+entropy-gated→round-robin,36119.781 ± 248.615,17972.815 ± 105.862,34148.209 ± 237.461,553.739 ± 3.811
+
+paired difference (candidate − round-robin),metric,mean±sd
+entropy-gated,makespan_ms,0.000 ± 0.000
+entropy-gated,mean_completion_ms,0.000 ± 0.000
+entropy-gated,p95_completion_ms,0.000 ± 0.000
+entropy-gated,throughput_tasks_per_s,0.000 ± 0.000
+adaptive,makespan_ms,-800.359 ± 355.474
+adaptive,mean_completion_ms,-418.955 ± 182.185
+adaptive,p95_completion_ms,-869.188 ± 322.710
+adaptive,throughput_tasks_per_s,12.558 ± 5.598
+entropy-gated − adaptive,makespan_ms,800.359 ± 355.474

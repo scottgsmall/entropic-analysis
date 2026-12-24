@@ -7,6 +7,7 @@ python3 scripts/check_open_axiom_split.py
 lake env lean scripts/Audit.lean
 lake env lean scripts/AuditOpenProblems.lean
 lake env lean scripts/AuditKernelRepresentative.lean
+lake env lean scripts/AuditDistributedAssignment.lean
 ```
 
 ## Default root and explicit open problems
@@ -37,7 +38,8 @@ The audited headline theorems for entropy conservation, refinement, atomic
 measures, vacuity, plateau dichotomy, smooth-set reduction, reciprocal sums,
 run theorems, witness counts, witness zeta, the coprime-sum lemma, AI expected
 utility, finite MI nonnegativity, symmetry, general deterministic
-post-processing, and Liouville-constant infinitude report only:
+post-processing, distributed-assignment information and cost algebra, exact
+two-task examples, and Liouville-constant infinitude report only:
 
 ```text
 propext, Classical.choice, Quot.sound
@@ -46,6 +48,16 @@ propext, Classical.choice, Quot.sound
 The general deterministic DPI is `I(target; g ∘ prediction) ≤
 I(target; prediction)` for arbitrary finite observables. Stochastic Markov
 kernels are not claimed.
+
+## Distributed-assignment audit
+
+`scripts/AuditDistributedAssignment.lean` prints dependencies for all 42 named
+lemmas in the two new modules. Every report contains only `propext`,
+`Classical.choice`, and `Quot.sound`, with no `sorryAx`, generated `native_decide`
+axiom, or opt-in open assumption. The formal results concern deterministic
+decoders and normalized cost algebra. The scheduler simulator is computational
+evidence, and `papers/measure-space-design.md` contains mathematical proofs that
+have not been formalized in Lean.
 
 ## Kernel-checked representative certificates
 

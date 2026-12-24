@@ -1,0 +1,16 @@
+Two-task DistributedAssignment numerical check (natural logs)
+case,mutual_information_nats
+local observation,0.000000000000
+local assignment,0.000000000000
+augmented observation,0.693147180560
+global assignment,0.693147180560
+max |direct KL MI - entropy-identity MI|: 0.000e+00
+augmentation information gain: 0.693147180560
+log 2 closed form: 0.693147180560
+net value [baseline, expensive, cheap]: [-2.  -3.  -1.5]
+net benefit [expensive, cheap]: [-1.   0.5]
+execution savings [expensive, cheap]: [1. 1.]
+overhead increment [expensive, cheap]: [2.  0.5]
+beta=kappa=2: savings=1.000000000000 <= beta*info=1.386294361120; kappa*info=1.386294361120 <= overhead=2.000000000000
+Costs are normalized toy units, not physical hardware measurements.
+PASS: all numerical assertions satisfied

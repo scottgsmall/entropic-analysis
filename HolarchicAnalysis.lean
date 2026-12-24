@@ -28,4 +28,6 @@ import HolarchicAnalysis.SingletonSpectrumRulingOut
 import HolarchicAnalysis.EntropyAIExample
 import HolarchicAnalysis.EntropyAIUtility
 import HolarchicAnalysis.EntropyAIInformation
+import HolarchicAnalysis.DistributedAssignment
+import HolarchicAnalysis.DistributedAssignmentExample
 import HolarchicAnalysis.KernelRepresentativeCerts

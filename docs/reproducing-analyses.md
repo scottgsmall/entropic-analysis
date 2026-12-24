@@ -1,7 +1,7 @@
 # Reproducing the Included Analyses
 
-First complete `docs/reproducing-bits.md` and the Python setup in `README.md`.
-All commands below run from the repository root. Large prime searches can require
+First complete `docs/reproducing-bits.md`, including its Python setup and input
+checks. All commands below run from the repository root. Large prime searches can require
 substantial memory.
 
 ## Spectrum certification
@@ -79,10 +79,28 @@ substantial memory.
 scripts/.venv/bin/python scripts/ai_entropy_toy_model.py
 ```
 
+## Distributed assignment and measure-space design
+
+```bash
+lake build HolarchicAnalysis.DistributedAssignmentExample
+scripts/.venv/bin/python scripts/distributed_assignment_example.py
+scripts/.venv/bin/python scripts/test_distributed_assignment_simulator.py
+scripts/.venv/bin/python scripts/distributed_assignment_simulator.py
+lake env lean scripts/AuditDistributedAssignment.lean
+```
+
+The numerical example independently checks the exact two-task Lean results. The
+simulator's 15 tests and four deterministic scenarios use 32 batches of 20,000
+tasks with seed `20261224`; its controllers are heuristics, and included
+simulated-run costs exclude calibration and offline optimization. The companion
+`papers/measure-space-design.md` gives mathematical proofs for finite static
+models, not Lean theorems or a deployable dynamic optimizer.
+
 ## Axiom audit
 
 ```bash
 lake env lean scripts/Audit.lean
+lake env lean scripts/AuditDistributedAssignment.lean
 ```
 
 See `docs/axiom-audit.md` for the interpretation of standard logical axioms,
